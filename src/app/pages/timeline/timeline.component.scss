@@ -192,6 +192,27 @@ h3 {
 
 .error {
   color: #b42318;
+  margin: 0 0 0.5rem;
+}
+
+.error-box {
+  border: 1px solid color-mix(in srgb, #b42318 35%, var(--line));
+  background: #fff5f5;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.error-box .hint {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.error-box code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
 }
 
 .muted {

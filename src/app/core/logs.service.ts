@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { AuthService } from './auth.service';
+import { formatError } from './errors';
 import type { LogEntry, LogType } from './models';
 import { SupabaseService } from './supabase.service';
 
@@ -42,7 +43,7 @@ export class LogsService {
       this.types.set((types ?? []) as LogType[]);
       this.logs.set(await this.fetchLogs(opts));
     } catch (e) {
-      this.error.set(e instanceof Error ? e.message : String(e));
+      this.error.set(formatError(e));
     } finally {
       this.loading.set(false);
     }
@@ -57,13 +58,14 @@ export class LogsService {
       { name: 'Promise', slug: 'promise', color: '#7c2d12', icon: 'flag' },
       { name: 'Health', slug: 'health', color: '#047857', icon: 'heart' },
     ];
-    await client.from('log_types').insert(
+    const { error } = await client.from('log_types').insert(
       defaults.map((d) => ({
         user_id: userId,
         ...d,
         field_schema: [],
       })),
     );
+    if (error) throw error;
   }
 
   private async fetchLogs(opts?: {

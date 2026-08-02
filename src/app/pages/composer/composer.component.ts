@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { formatError } from '../../core/errors';
 import { LogsService } from '../../core/logs.service';
 
 @Component({
@@ -52,7 +53,7 @@ export class ComposerComponent implements OnInit {
       });
       await this.router.navigateByUrl('/app');
     } catch (e) {
-      this.error.set(e instanceof Error ? e.message : String(e));
+      this.error.set(formatError(e));
     } finally {
       this.busy.set(false);
     }

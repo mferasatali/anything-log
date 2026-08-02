@@ -28,10 +28,15 @@
   </div>
 
   @if (logsApi.error()) {
-    <p class="error">{{ logsApi.error() }}</p>
-  }
-
-  @if (logsApi.loading()) {
+    <div class="error-box">
+      <p class="error">{{ logsApi.error() }}</p>
+      <p class="hint">
+        Most common fix: open Supabase → SQL Editor → run
+        <code>supabase/schema.sql</code> from this project, then refresh.
+      </p>
+      <button type="button" class="btn ghost" (click)="reload()">Retry</button>
+    </div>
+  } @else if (logsApi.loading()) {
     <p class="muted">Loading…</p>
   } @else if (!logsApi.logs().length) {
     <div class="empty">
