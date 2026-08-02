@@ -1,0 +1,47 @@
+<section class="auth-shell">
+  <div class="auth-panel">
+    <p class="eyebrow">Anything Log</p>
+    <h1>Create account</h1>
+    <p class="lede">Your logs stay private — row-level security on Postgres (Supabase).</p>
+
+    <form class="stack" (ngSubmit)="submit()">
+      <label>
+        Email
+        <input type="email" name="email" autocomplete="email" [(ngModel)]="email" required />
+      </label>
+      <label>
+        Password
+        <input
+          type="password"
+          name="password"
+          autocomplete="new-password"
+          [(ngModel)]="password"
+          required
+        />
+      </label>
+
+      @if (localError() || authError()) {
+        <p class="error">{{ localError() || authError() }}</p>
+      }
+      @if (info()) {
+        <p class="info">{{ info() }}</p>
+      }
+
+      <button class="btn primary" type="submit" [disabled]="busy()">
+        {{ busy() ? 'Creating…' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="footer-link">
+      Already have an account?
+      <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
+  <aside class="auth-aside" aria-hidden="true">
+    <div class="glow"></div>
+    <blockquote>
+      Types you invent.
+      <cite>Fuel · Call · Promise · or invent “Bike tune”.</cite>
+    </blockquote>
+  </aside>
+</section>

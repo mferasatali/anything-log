@@ -1,0 +1,44 @@
+<section class="auth-shell">
+  <div class="auth-panel">
+    <p class="eyebrow">Anything Log</p>
+    <h1>Sign in</h1>
+    <p class="lede">Capture anything — fuel, calls, promises, health — in one private timeline.</p>
+
+    <form class="stack" (ngSubmit)="submit()">
+      <label>
+        Email
+        <input type="email" name="email" autocomplete="email" [(ngModel)]="email" required />
+      </label>
+      <label>
+        Password
+        <input
+          type="password"
+          name="password"
+          autocomplete="current-password"
+          [(ngModel)]="password"
+          required
+        />
+      </label>
+
+      @if (localError() || authError()) {
+        <p class="error">{{ localError() || authError() }}</p>
+      }
+
+      <button class="btn primary" type="submit" [disabled]="busy()">
+        {{ busy() ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="footer-link">
+      New here?
+      <a routerLink="/register">Create an account</a>
+    </p>
+  </div>
+  <aside class="auth-aside" aria-hidden="true">
+    <div class="glow"></div>
+    <blockquote>
+      “One capture box. Every kind of life log.”
+      <cite>Built for speed — search later.</cite>
+    </blockquote>
+  </aside>
+</section>

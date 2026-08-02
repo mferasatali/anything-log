@@ -1,0 +1,22 @@
+<section class="setup">
+  <div class="panel">
+    <p class="eyebrow">Setup required</p>
+    <h1>Connect Supabase</h1>
+    <p class="lede">
+      GitHub Pages hosts the UI only. Auth + database run on a free Supabase project.
+    </p>
+
+    <ol>
+      <li>Create a project at <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a></li>
+      <li>Open <strong>SQL Editor</strong> and run <code>supabase/schema.sql</code> from this repo</li>
+      <li>
+        Copy <strong>Project URL</strong> and <strong>anon public</strong> key into
+        <code>src/environments/environment.ts</code> (and <code>environment.prod.ts</code>)
+      </li>
+      <li>Rebuild &amp; redeploy</li>
+    </ol>
+
+    <pre>supabaseUrl: 'https://xxxx.supabase.co',
+supabaseAnonKey: 'eyJhbGciOi...',</pre>
+  </div>
+</section>

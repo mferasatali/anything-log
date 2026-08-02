@@ -1,0 +1,81 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Timeline</p>
+      <h1>Your logs</h1>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn ghost" (click)="exportCsv()" [disabled]="!logsApi.logs().length">
+        Export CSV
+      </button>
+      <a class="btn primary" routerLink="/app/new">New log</a>
+    </div>
+  </header>
+
+  <div class="filters">
+    <input
+      type="search"
+      placeholder="Search title, body, tags…"
+      [(ngModel)]="q"
+      (ngModelChange)="reload()"
+    />
+    <select [(ngModel)]="typeId" (ngModelChange)="reload()">
+      <option [ngValue]="null">All types</option>
+      @for (t of logsApi.types(); track t.id) {
+        <option [ngValue]="t.id">{{ t.name }}</option>
+      }
+    </select>
+  </div>
+
+  @if (logsApi.error()) {
+    <p class="error">{{ logsApi.error() }}</p>
+  }
+
+  @if (logsApi.loading()) {
+    <p class="muted">Loading…</p>
+  } @else if (!logsApi.logs().length) {
+    <div class="empty">
+      <h2>Nothing here yet</h2>
+      <p>Capture fuel, a client call, a promise — anything. Search it later.</p>
+      <a class="btn primary" routerLink="/app/new">Write first log</a>
+    </div>
+  } @else {
+    <ul class="feed">
+      @for (log of logsApi.logs(); track log.id) {
+        <li class="entry" [class.pinned]="log.pinned">
+          <div class="entry-top">
+            <span
+              class="type-pill"
+              [style.--c]="log.log_types?.color || '#64748b'"
+            >
+              {{ log.log_types?.name || 'Untyped' }}
+            </span>
+            <time>{{ log.happened_at | date: 'medium' }}</time>
+          </div>
+          <h3>{{ log.title }}</h3>
+          @if (log.body) {
+            <p class="body">{{ log.body }}</p>
+          }
+          @if (log.tags.length) {
+            <div class="tags">
+              @for (tag of log.tags; track tag) {
+                <span>#{{ tag }}</span>
+              }
+            </div>
+          }
+          <div class="row-actions">
+            <button type="button" (click)="togglePin(log)" [disabled]="busyId() === log.id">
+              {{ log.pinned ? 'Unpin' : 'Pin' }}
+            </button>
+            <button type="button" (click)="archive(log)" [disabled]="busyId() === log.id">
+              Archive
+            </button>
+            <button type="button" class="danger" (click)="remove(log)" [disabled]="busyId() === log.id">
+              Delete
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

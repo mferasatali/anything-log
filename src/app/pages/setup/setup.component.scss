@@ -1,0 +1,69 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.setup {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(ellipse 60% 40% at 10% 0%, rgba(13, 148, 136, 0.12), transparent),
+    var(--paper);
+}
+
+.panel {
+  width: min(640px, 100%);
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.06);
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+h1 {
+  font-family: var(--font-display);
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+}
+
+.lede {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+ol {
+  padding-left: 1.2rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+a {
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+pre {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #0b1f33;
+  color: #e2e8f0;
+  overflow: auto;
+}

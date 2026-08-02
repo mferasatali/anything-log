@@ -1,59 +1,47 @@
-# AnythingLog
+# Anything Log
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
+Angular + Supabase app: log **anything** (fuel, calls, promises, health…) with login, custom types, search, and CSV export.
 
-## Development server
+## Stack
+- Angular 19 (standalone)
+- Supabase Auth + Postgres (RLS)
+- GitHub Pages friendly (`/anything-log/` base href)
 
-To start a local development server, run:
+## Setup Supabase
+1. Create a free project at [supabase.com](https://supabase.com)
+2. SQL Editor → run [`supabase/schema.sql`](./supabase/schema.sql)
+3. Project Settings → API → copy **URL** + **anon public** key
+4. Paste into:
+   - `src/environments/environment.ts` (local)
+   - `src/environments/environment.prod.ts` (GitHub Pages build)
 
-```bash
-ng serve
+```ts
+supabaseUrl: 'https://xxxx.supabase.co',
+supabaseAnonKey: 'eyJhbGciOi...',
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+5. Auth → Providers → Email enabled (confirm email optional for faster demo)
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+## Local
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
+Open http://localhost:4200
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+## Build for GitHub Pages
 ```bash
-ng generate --help
+npm run build:pages
 ```
+Output: `dist/anything-log/browser` (+ `404.html` for SPA routes)
 
-## Building
+## Deploy
+1. Push this repo to `mferasatali/anything-log`
+2. GitHub → Settings → Pages → Deploy from branch `gh-pages` **or** use Actions / manual upload of `browser` folder to `gh-pages`
+3. Site: `https://mferasatali.github.io/anything-log/`
 
-To build the project run:
-
+Quick manual:
 ```bash
-ng build
+npm run deploy:pages
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+(requires `npx angular-cli-ghpages` on first run via the script)

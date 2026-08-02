@@ -1,0 +1,28 @@
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="mark">AL</span>
+      <div>
+        <strong>Anything Log</strong>
+        <small>Capture → search later</small>
+      </div>
+    </div>
+
+    <nav>
+      <a routerLink="/app" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Timeline
+      </a>
+      <a routerLink="/app/new" routerLinkActive="active">Quick capture</a>
+      <a routerLink="/app/types" routerLinkActive="active">Types</a>
+    </nav>
+
+    <div class="rail-foot">
+      <p class="email">{{ auth.user()?.email }}</p>
+      <button type="button" class="ghost" (click)="logout()">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <router-outlet />
+  </main>
+</div>

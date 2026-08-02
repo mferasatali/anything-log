@@ -1,0 +1,40 @@
+<section class="page">
+  <header>
+    <p class="eyebrow">Library</p>
+    <h1>Log types</h1>
+    <p class="lede">Invent categories that fit your life — not a fixed expense app.</p>
+  </header>
+
+  <form class="create" (ngSubmit)="add()">
+    <label>
+      Name
+      <input [(ngModel)]="name" name="name" placeholder="e.g. Bike service" />
+    </label>
+    <label>
+      Color
+      <select [(ngModel)]="color" name="color">
+        @for (c of colors; track c) {
+          <option [ngValue]="c">{{ c }}</option>
+        }
+      </select>
+    </label>
+    <button class="btn primary" type="submit" [disabled]="busy()">Add type</button>
+  </form>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <ul class="list">
+    @for (t of logsApi.types(); track t.id) {
+      <li>
+        <span class="swatch" [style.background]="t.color"></span>
+        <div>
+          <strong>{{ t.name }}</strong>
+          <small>{{ t.slug }}</small>
+        </div>
+        <button type="button" class="ghost" (click)="remove(t.id, t.name)">Delete</button>
+      </li>
+    }
+  </ul>
+</section>

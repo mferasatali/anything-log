@@ -1,0 +1,62 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Capture</p>
+      <h1>New log</h1>
+    </div>
+    <a class="back" routerLink="/app">← Timeline</a>
+  </header>
+
+  <form class="composer" (ngSubmit)="save()">
+    <label>
+      Title
+      <input type="text" [(ngModel)]="title" name="title" placeholder="Optional short title" />
+    </label>
+
+    <label>
+      What happened?
+      <textarea
+        [(ngModel)]="body"
+        name="body"
+        rows="8"
+        placeholder="Anything — a call note, fuel fill, idea, promise…"
+      ></textarea>
+    </label>
+
+    <div class="grid2">
+      <label>
+        Type
+        <select [(ngModel)]="typeId" name="typeId">
+          <option [ngValue]="null">Untyped</option>
+          @for (t of types(); track t.id) {
+            <option [ngValue]="t.id">{{ t.name }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        When
+        <input type="datetime-local" [(ngModel)]="happenedLocal" name="happened" />
+      </label>
+    </div>
+
+    <label>
+      Tags
+      <input
+        type="text"
+        [(ngModel)]="tagsRaw"
+        name="tags"
+        placeholder="work, dubai, follow-up (comma separated)"
+      />
+    </label>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <div class="actions">
+      <button class="btn primary" type="submit" [disabled]="busy()">
+        {{ busy() ? 'Saving…' : 'Save log' }}
+      </button>
+    </div>
+  </form>
+</section>
